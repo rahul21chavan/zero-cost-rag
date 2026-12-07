@@ -51,7 +51,11 @@ export function ChatPanel({ messages, busy, ready, onAsk, onStop, onClear }: Pro
   const [error, setError] = useState<string | null>(null);
   const end = useRef<HTMLDivElement>(null);
 
-  useEffect(() => end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' }), [messages]);
+  useEffect(() => {
+    // Braces matter: newer browsers return a Promise from scrollIntoView, and
+    // React would treat a returned value as the effect's cleanup function.
+    end.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
+  }, [messages]);
 
   const submit = async (q: string) => {
     setError(null);

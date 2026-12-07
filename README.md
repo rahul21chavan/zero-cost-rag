@@ -2,11 +2,12 @@
 
 **An end-to-end retrieval-augmented generation (RAG) proof of concept that costs nothing to run.** Upload documents, and the app parses, chunks, embeds and indexes them in your browser, retrieves the most relevant passages with hybrid search, and answers with citations you can click to check.
 
+[![Live demo](https://img.shields.io/badge/demo-live-brightgreen)](https://zero-cost-rag.vercel.app)
 [![CI](https://github.com/rahul21chavan/zero-cost-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/rahul21chavan/zero-cost-rag/actions/workflows/ci.yml)
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![License: MIT](https://img.shields.io/badge/license-MIT-green)
 
-**Live demo:** _coming soon (Vercel)_
+**Live demo: [zero-cost-rag.vercel.app](https://zero-cost-rag.vercel.app)** (no sign-up, no key needed: click "Load the sample RAG field guide" and ask a question)
 
 ## Why this project
 
