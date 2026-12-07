@@ -73,6 +73,13 @@ describe('extractiveAnswer', () => {
     expect(await extractiveAnswer(q, [result('Chunks overlap so a boundary sentence survives.')], embed)).toBe(NOT_FOUND_ANSWER);
   });
 
+  it('drops markdown headings and list markers', () => {
+    expect(splitSentences('## Stage 4: Retrieval\nVectors are stored in an index.\n- BM25 is strong on exact terms.')).toEqual([
+      'Vectors are stored in an index.',
+      'BM25 is strong on exact terms.',
+    ]);
+  });
+
   it('ignores fragments too short to carry a fact', () => {
     expect(splitSentences('Yes. This sentence is long enough to keep. No.')).toEqual(['This sentence is long enough to keep.']);
   });

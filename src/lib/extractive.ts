@@ -13,11 +13,16 @@ export const DEFAULT_EXTRACTIVE: ExtractiveOptions = { maxSentences: 3, minSimil
 
 /** Splits text into sentences, keeping only ones long enough to carry a fact. */
 export function splitSentences(text: string): string[] {
-  return text
-    .replace(/\s+/g, ' ')
-    .split(/(?<=[.!?])\s+(?=[A-Z0-9"'(\[])/)
-    .map((s) => s.trim())
-    .filter((s) => s.length >= 25);
+  return (
+    text
+      .split('\n')
+      // Headings are labels, not facts; list markers are noise in a quote.
+      .filter((line) => !/^\s*#{1,6}\s/.test(line))
+      .map((line) => line.replace(/^\s*(?:[-*+]|\d+[.)])\s+/, '').trim())
+      .flatMap((line) => line.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(\[])/))
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 25)
+  );
 }
 
 type Embed = (texts: string[]) => Promise<Float32Array[]>;
